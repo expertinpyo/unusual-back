@@ -1,0 +1,58 @@
+# -----------------------
+# Root env files (DO NOT COMMIT)
+# -----------------------
+.env
+.env.*
+!.env.example
+
+# -----------------------
+# OS / Editor
+# -----------------------
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# -----------------------
+# Logs
+# -----------------------
+*.log
+
+# -----------------------
+# Docker
+# -----------------------
+docker-data/
+**/docker-data/
+*.pid
+
+# -----------------------
+# Frontend (Angular)
+# -----------------------
+unusual-frontend/node_modules/
+unusual-frontend/dist/
+unusual-frontend/.angular/
+unusual-frontend/.cache/
+unusual-frontend/.turbo/
+unusual-frontend/coverage/
+unusual-frontend/*.local
+
+# -----------------------
+# Backend (.NET / C#)
+# -----------------------
+unusual-backend/**/bin/
+unusual-backend/**/obj/
+unusual-backend/**/.vs/
+unusual-backend/**/TestResults/
+unusual-backend/**/coverage/
+unusual-backend/**/*.user
+unusual-backend/**/*.suo
+unusual-backend/appsettings.Development.json
+unusual-backend/appsettings.json
+
+# -----------------------
+# NuGet
+# -----------------------
+**/packages/
+
+## env
+
