@@ -46,8 +46,8 @@ unusual-backend/**/TestResults/
 unusual-backend/**/coverage/
 unusual-backend/**/*.user
 unusual-backend/**/*.suo
-unusual-backend/appsettings.Development.json
-unusual-backend/appsettings.json
+unusual-backend/**/appsettings.Development.json
+unusual-backend/**/appsettings.Production.json
 
 # -----------------------
 # NuGet

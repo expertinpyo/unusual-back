@@ -1,8 +1,3 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using unusual_backend.Application.DTOs;
 using unusual_backend.Domain.Entities;
 
@@ -18,6 +13,8 @@ namespace unusual_backend.Application.Mapper
             Description = d.Description,
             IsPublic = d.IsPublic,
             LangCode = d.LangCode,
+            DailyStudyLimit = d.DailyStudyLimit,
+            WordCount = d.Words?.Count ?? 0,
             CreatedAt = d.CreatedAt,
             UpdatedAt = d.UpdatedAt
         };

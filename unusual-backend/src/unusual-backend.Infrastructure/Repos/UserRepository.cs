@@ -18,7 +18,10 @@ namespace unusual_backend.Infrastructure.Repos
             => _db.Users.FirstOrDefaultAsync(x => x.Id == id, ct);
 
         public Task<User?> GetByEmailAsync(string email, CancellationToken ct)
-            => (Task<User?>)_db.Users.Where(x => x.Email == email);
+            => _db.Users.FirstOrDefaultAsync(x => x.Email == email, ct);
+
+        public Task<User?> GetAdmin(CancellationToken ct)
+            => _db.Users.FirstOrDefaultAsync(x => x.Email.Contains("admin"), ct);
 
 
         public async Task AddAsync(User user, CancellationToken ct)

@@ -26,6 +26,7 @@ namespace unusual_backend.Domain.Entities
 
         public User(string email, string passwordHash, string targetLanguage = "en")
         {
+            Id = Guid.NewGuid();
             SetEmail(email);
             PasswordHash = passwordHash;
             TargetLanguage = targetLanguage;

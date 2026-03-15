@@ -1,4 +1,3 @@
-﻿
 namespace unusual_backend.Application.DTOs
 {
     public static class WordDTOs
@@ -12,9 +11,11 @@ namespace unusual_backend.Application.DTOs
 
             public string BackText { get; init; } = "";
             public string? BackExample { get; init; }
+
+            public int Weight { get; init; } = 1;
         }
 
-        public sealed class Detail : Basic
+        public sealed class DetailResponse : Basic
         {
             public Guid Id { get; init; }
             public string? HintText { get; init; }
@@ -30,6 +31,19 @@ namespace unusual_backend.Application.DTOs
         public sealed class UpdateRequest : Basic
         {
             public string? HintText { get; init; }
+        }
+
+        public sealed class BulkCreateRequest
+        {
+            public List<CreateRequest> Words { get; init; } = new();
+        }
+
+        public sealed class PagedResponse
+        {
+            public List<DetailResponse> Items { get; init; } = new();
+            public int TotalCount { get; init; }
+            public int Offset { get; init; }
+            public int Limit { get; init; }
         }
     }
 }

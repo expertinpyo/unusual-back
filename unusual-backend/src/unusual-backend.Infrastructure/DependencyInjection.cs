@@ -14,13 +14,13 @@ namespace unusual_backend.Infrastructure
         {
             var cs = config.GetConnectionString("Default");
 
-            services.AddDbContext<AppDbContext>(opt => opt.UseNpgsql(cs));
+            services.AddDbContext<AppDbContext>(opt => opt.UseNpgsql(cs).UseSnakeCaseNamingConvention());
 
             services.AddScoped<IUserRepository, UserRepository>();
             services.AddScoped<IDeckRepository, DeckRepository>();
             services.AddScoped<IWordRepository, WordRepository>();
             services.AddScoped<IStudyRecordRepository, StudyRecordRepository>();
-
+            services.AddScoped<ILanguageRepository, LanguageRepository>();
 
             return services;
         }

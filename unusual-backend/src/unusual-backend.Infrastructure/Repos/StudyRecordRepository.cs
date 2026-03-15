@@ -1,9 +1,4 @@
-﻿using Microsoft.EntityFrameworkCore;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+using Microsoft.EntityFrameworkCore;
 using unusual_backend.Domain.Entities;
 using unusual_backend.Domain.Repositories;
 using unusual_backend.Infrastructure.Data;
@@ -27,11 +22,80 @@ namespace unusual_backend.Infrastructure.Repos
         {
             return _db.StudyRecords
                 .AsNoTracking()
-                .Include(x => x.Word) // Join - Words
+                .Include(x => x.Word)
                 .Where(x => x.UserId == userId && x.NextReviewDate <= nowUtc)
                 .OrderBy(x => x.NextReviewDate)
                 .Take(take)
                 .ToListAsync(ct);
+        }
+
+        public Task<List<StudyRecord>> GetDueListByDeckAsync(Guid userId, Guid deckId, DateTime nowUtc, int take, CancellationToken ct)
+        {
+            return _db.StudyRecords
+                .AsNoTracking()
+                .Include(x => x.Word)
+                .Where(x => x.UserId == userId && x.Word.DeckId == deckId && x.NextReviewDate <= nowUtc)
+                .OrderByDescending(x => x.Word.Weight)
+                .ThenBy(x => x.NextReviewDate)
+                .Take(take)
+                .ToListAsync(ct);
+        }
+
+        public Task<List<StudyRecord>> GetAllDueByDeckAsync(Guid userId, Guid deckId, DateTime nowUtc, CancellationToken ct)
+        {
+            return _db.StudyRecords
+                .AsNoTracking()
+                .Include(x => x.Word)
+                .Where(x => x.UserId == userId && x.Word.DeckId == deckId && x.NextReviewDate <= nowUtc)
+                .ToListAsync(ct);
+        }
+
+        public Task<int> CountStudiedByDeckAsync(Guid userId, Guid deckId, CancellationToken ct)
+        {
+            return _db.StudyRecords
+                .AsNoTracking()
+                .CountAsync(x => x.UserId == userId && x.Word.DeckId == deckId, ct);
+        }
+
+        public Task<int> CountStudiedTodayByDeckAsync(Guid userId, Guid deckId, DateTime todayUtcStart, CancellationToken ct)
+        {
+            var todayUtcEnd = todayUtcStart.AddDays(1);
+            return _db.StudyRecords
+                .AsNoTracking()
+                .CountAsync(x => x.UserId == userId
+                    && x.Word.DeckId == deckId
+                    && x.LastStudiedAt >= todayUtcStart
+                    && x.LastStudiedAt < todayUtcEnd, ct);
+        }
+
+        public Task<int> CountNewStudiedTodayByDeckAsync(Guid userId, Guid deckId, DateTime todayUtcStart, CancellationToken ct)
+        {
+            var todayUtcEnd = todayUtcStart.AddDays(1);
+            return _db.StudyRecords
+                .AsNoTracking()
+                .CountAsync(x => x.UserId == userId
+                    && x.Word.DeckId == deckId
+                    && x.CreatedAt >= todayUtcStart
+                    && x.CreatedAt < todayUtcEnd, ct);
+        }
+
+        public Task<int> CountReviewsDoneTodayByDeckAsync(Guid userId, Guid deckId, DateTime todayUtcStart, CancellationToken ct)
+        {
+            var todayUtcEnd = todayUtcStart.AddDays(1);
+            return _db.StudyRecords
+                .AsNoTracking()
+                .CountAsync(x => x.UserId == userId
+                    && x.Word.DeckId == deckId
+                    && x.LastStudiedAt >= todayUtcStart
+                    && x.LastStudiedAt < todayUtcEnd
+                    && x.CreatedAt < todayUtcStart, ct);
+        }
+
+        public Task<int> CountDueByDeckAsync(Guid userId, Guid deckId, DateTime nowUtc, CancellationToken ct)
+        {
+            return _db.StudyRecords
+                .AsNoTracking()
+                .CountAsync(x => x.UserId == userId && x.Word.DeckId == deckId && x.NextReviewDate <= nowUtc, ct);
         }
 
         public async Task AddAsync(StudyRecord record, CancellationToken ct)
@@ -46,7 +110,7 @@ namespace unusual_backend.Infrastructure.Repos
             await _db.SaveChangesAsync(ct);
         }
 
-        public async Task UpsertAsync(StudyRecord record, CancellationToken ct)
+        public async Task InsertOrUpdateAsync(StudyRecord record, CancellationToken ct)
         {
             var existing = await this.GetAsync(record.UserId, record.WordId, ct);
 
@@ -56,13 +120,7 @@ namespace unusual_backend.Infrastructure.Repos
             }
             else
             {
-                existing.MarkStudied(
-                    nextReviewDate: record.NextReviewDate,
-                    interval: record.Interval,
-                    easeFactor: record.EaseFactor,
-                    repetitionCount: record.RepetitionCount
-                );
-
+                existing.ApplySm2(2); // default Normal quality
                 _db.StudyRecords.Update(existing);
             }
 

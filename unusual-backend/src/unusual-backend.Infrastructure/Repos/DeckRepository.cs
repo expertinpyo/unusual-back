@@ -15,10 +15,11 @@ namespace unusual_backend.Infrastructure.Repos
         }
 
         public Task<Deck?> GetByIdAsync(Guid id, CancellationToken ct)
-            => _db.Decks.FirstOrDefaultAsync(x => x.Id == id, ct);
+            => _db.Decks.Include(d => d.Words).FirstOrDefaultAsync(x => x.Id == id, ct);
 
         public Task<List<Deck>> GetByAuthorAsync(Guid authorId, CancellationToken ct)
             => _db.Decks
+                .Include(d => d.Words)
                 .Where(x => x.AuthorId == authorId)
                 .OrderByDescending(x => x.CreatedAt)
                 .ToListAsync(ct);

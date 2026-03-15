@@ -1,0 +1,20 @@
+{
+  "Logging": {
+    "LogLevel": {
+      "Default": "Information",
+      "Microsoft.AspNetCore": "Warning"
+    }
+  },
+  "ConnectionStrings": {
+    "Default": "Host=localhost;Port=5432;Database=unusual_db;Username=YOUR_DB_USER;Password=YOUR_DB_PASSWORD"
+  },
+  "Jwt": {
+    "SecretKey": "YOUR_JWT_SECRET_KEY_AT_LEAST_32_CHARACTERS",
+    "Issuer": "unusual-backend",
+    "Audience": "unusual-frontend",
+    "ExpirationMinutes": 1440
+  },
+  "Google": {
+    "ClientId": "YOUR_GOOGLE_CLIENT_ID"
+  }
+}

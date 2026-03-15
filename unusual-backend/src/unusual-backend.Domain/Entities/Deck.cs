@@ -19,6 +19,8 @@ namespace unusual_backend.Domain.Entities
         public bool IsPublic { get; private set; } = false;
         public string LangCode { get; private set; } = "en-US";
 
+        public int DailyStudyLimit { get; private set; } = 50;
+
         public DateTime CreatedAt { get; private set; }
         public DateTime UpdatedAt { get; private set; }
 
@@ -26,25 +28,28 @@ namespace unusual_backend.Domain.Entities
 
         protected Deck() { }
 
-        public Deck(Guid authorId, string title, string? description, string langCode = "en-US", bool isPublic = false)
+        public Deck(Guid authorId, string title, string? description, string langCode = "en-US", bool isPublic = false, int dailyStudyLimit = 20)
         {
+            Id = Guid.NewGuid();
             AuthorId = authorId;
             SetTitle(title);
 
             Description = description;
             LangCode = string.IsNullOrWhiteSpace(langCode) ? "en-US" : langCode.Trim();
             IsPublic = isPublic;
+            DailyStudyLimit = dailyStudyLimit > 0 ? dailyStudyLimit : 20;
 
             CreatedAt = DateTime.UtcNow;
             UpdatedAt = DateTime.UtcNow;
         }
 
-        public void Update(string title, string? description, string langCode, bool isPublic)
+        public void Update(string title, string? description, string langCode, bool isPublic, int dailyStudyLimit = 20)
         {
             SetTitle(title);
             Description = description;
             LangCode = string.IsNullOrWhiteSpace(langCode) ? "en-US" : langCode.Trim();
             IsPublic = isPublic;
+            DailyStudyLimit = dailyStudyLimit > 0 ? dailyStudyLimit : 20;
             UpdatedAt = DateTime.UtcNow;
         }
 

@@ -21,6 +21,8 @@ namespace unusual_backend.Domain.Entities
 
         public string? HintText { get; private set; }
 
+        public int Weight { get; private set; } = 1;
+
         public DateTime CreatedAt { get; private set; }
         public DateTime UpdatedAt { get; private set; }
 
@@ -28,8 +30,9 @@ namespace unusual_backend.Domain.Entities
 
         protected Word() { }
 
-        public Word(Guid deckId, string frontText, string backText, string? hintText = null, string? frontExample = null, string? backExample = null)
+        public Word(Guid deckId, string frontText, string backText, string? hintText = null, string? frontExample = null, string? backExample = null, int weight = 1)
         {
+            Id = Guid.NewGuid();
             DeckId = deckId;
             SetFront(frontText);
             SetBack(backText);
@@ -37,12 +40,13 @@ namespace unusual_backend.Domain.Entities
             HintText = hintText;
             FrontExample = frontExample;
             BackExample = backExample;
+            Weight = weight;
 
             CreatedAt = DateTime.UtcNow;
             UpdatedAt = DateTime.UtcNow;
         }
 
-        public void Update(string frontText, string backText, string? hintText, string? frontExample, string? backExample)
+        public void Update(string frontText, string backText, string? hintText, string? frontExample, string? backExample, int weight = 1)
         {
             SetFront(frontText);
             SetBack(backText);
@@ -50,6 +54,7 @@ namespace unusual_backend.Domain.Entities
             HintText = hintText;
             FrontExample = frontExample;
             BackExample = backExample;
+            Weight = weight;
             UpdatedAt = DateTime.UtcNow;
         }
 

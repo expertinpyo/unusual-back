@@ -13,5 +13,7 @@ namespace unusual_backend.Domain.Repositories
         Task<User?> GetByEmailAsync(string email, CancellationToken ct);
         Task AddAsync(User user, CancellationToken ct);
         Task UpdateAsync(User user, CancellationToken ct);
+
+        Task<User?> GetAdmin(CancellationToken ct);
     }
 }
